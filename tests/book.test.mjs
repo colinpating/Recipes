@@ -11,6 +11,19 @@ for (const r of book.recipes) {
   for (const line of r.ingredients) assert.equal(scale(line,1,r.id),line)
 }
 const batch=(id,k)=>book.recipes.find(r=>r.id===id).ingredients.map(s=>scale(s,k,id))
+const shoyu = book.recipes.find(r=>r.id==='shoyu-chicken')
+assert.equal(shoyu.collection,'Classics')
+assert.equal(shoyu.steps[shoyu.timingStep-1],'High pressure · 10 min thawed or 14 min frozen')
+assert.ok(shoyu.steps.some(s=>s.includes('5 minutes') && s.includes('naturally')))
+assert.ok(shoyu.steps.some(s=>s.includes('165°F')))
+assert.deepEqual(batch('shoyu-chicken',.5).slice(0,4),[
+  '3 bone-in chicken thighs','⅓ cup shoyu (soy sauce)','⅓ cup sugar','½–1 tbsp fresh ginger, finely grated, to taste'
+])
+assert.deepEqual(batch('shoyu-chicken',2).slice(0,4),[
+  '12 bone-in chicken thighs','1⅓ cups shoyu (soy sauce)','1⅓ cups sugar','2–4 tbsp fresh ginger, finely grated, to taste'
+])
+assert.equal(batch('shoyu-chicken',1/6)[0],'1 bone-in chicken thigh')
+assert.equal(batch('shoyu-chicken',1.5)[2],'1 cup sugar')
 assert.ok(batch('chicken-curry',.5).includes('2¾ cups water (half-box directions)'))
 assert.match(batch('chicken-curry',.5)[1],/^1¼–1½ lb boneless, skinless chicken thighs/)
 assert.match(batch('chicken-curry',2)[0],/^2 boxes S&B Golden Curry \(7.8 oz/)
