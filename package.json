@@ -1,0 +1,8 @@
+{
+  "name": "table-for-two",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --check cookbook.js && node tests/scale.test.mjs && node tests/parse.test.mjs && node tests/book.test.mjs"
+  }
+}
