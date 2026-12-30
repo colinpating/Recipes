@@ -28,5 +28,6 @@ With Node 22.13+ run `npm test`. There are no build dependencies. Serve the fold
 
 - [Sam Choy’s stew](https://www.food.com/recipe/the-best-beef-stew-sam-choy-378913) adapted from the recipe posted on Food.com. The time estimate includes the simmer.
 - [S&B Golden Curry 7.8 oz package](https://directionsforme.org/product/122375), adapted for our usual chicken and vegetables.
+- [Sukiyaki](https://www.justonecookbook.com/sukiyaki/) adapted from Just One Cookbook. Photograph by [ajari](https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg) under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - [Temperature guidance](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
 - [Image, icon and font credits](assets/licenses.txt). The photos are illustrative. The lamb photograph is by [Dennis Wong](https://commons.wikimedia.org/wiki/File:Pine_nut_%26_Rosemary_crusted_rack_of_lamb_(3542533355).jpg) under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The other four initial dish images and both skyline illustrations were generated for the cookbook.
