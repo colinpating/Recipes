@@ -1,1 +1,33 @@
-# Recipes
+# Table for Two
+
+[Open the cookbook](https://colinpating.github.io/vibe-projects-hub/recipes/) · [Projects](https://colinpating.github.io/vibe-projects-hub/)
+
+A family recipe book for two cooks. Search for a dish or an ingredient, filter Classics and Mix Ups, or use the dice to pick dinner. The short list of meal ideas includes dishes we haven't written down yet.
+
+## Cooking
+
+- Open a recipe and select a multiplier or type a percentage. Quantities come from the original lines every time. Times and temperatures stay unchanged. A half box of Golden Curry uses the package's specific water quantity.
+- Tick off ingredients already on hand. Add the rest to groceries, adjusting the selection as needed. Adding the dish again replaces that dish's previous list. The Share action can send the shopping list as text.
+- Start cooking opens one step at a time with the scaled ingredients underneath. The page requests a screen wake lock on supported devices.
+
+## Saving and sharing
+
+The published cookbook comes from [book.json](book.json). Each browser stores its own edits, photos, favorites and grocery list. No sign-in or write credentials are part of the website. Browser storage can be cleared. Use **Backup & restore** at the bottom of the page to move or preserve changes.
+
+For a new or changed recipe, choose **Share recipe** and **Share link**. The link contains the recipe text, notes, source and scale. A recipient can save it on their phone. Personal photos remain on the original device unless included in a backup. For very long recipes, share as text. A link to a published recipe uses its short ID plus the current scale.
+
+## Publishing
+
+This repository is the source. The public site lives in the [projects hub](https://github.com/colinpating/vibe-projects-hub/tree/main/recipes) as a buildless release. The release contains only index.html, cookbook.css, the four JavaScript modules, book.json and assets. Keep relative URLs for GitHub Pages. Edit the source first, run the tests, then mirror the release files in the hub and verify the Pages deployment.
+
+To add a recipe, update book.json. When moving a dinner idea into recipes, remove the idea from its old list and use its lowercase hyphen-separated name as the new ID to preserve saved hearts. Use a stable unique ID and one string per ingredient and per step. Keep missing steps as an empty array. Never publish private correspondence, screenshots, local backups or session information.
+
+With Node 22.13+ run `npm test`. There are no build dependencies. Serve the folder over HTTP for preview, such as `python3 -m http.server 8000 --bind 127.0.0.1`.
+
+## Sources
+
+- [Sam Choy’s stew](https://www.food.com/recipe/the-best-beef-stew-sam-choy-378913) adapted from the recipe posted on Food.com. The time estimate includes the simmer.
+- [S&B Golden Curry 7.8 oz package](https://directionsforme.org/product/122375), adapted for our usual chicken and vegetables.
+- [Sukiyaki](https://www.justonecookbook.com/sukiyaki/) adapted from Just One Cookbook. Photograph by [ajari](https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg) under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- [Temperature guidance](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+- [Image, icon and font credits](assets/licenses.txt). The photos are illustrative. The lamb photograph is by [Dennis Wong](https://commons.wikimedia.org/wiki/File:Pine_nut_%26_Rosemary_crusted_rack_of_lamb_(3542533355).jpg) under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The other four initial dish images and both skyline illustrations were generated for the cookbook.
