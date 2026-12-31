@@ -1,6 +1,11 @@
 name: Publish saved recipes
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-recipes.yml'
+      - 'scripts/publish.mjs'
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
