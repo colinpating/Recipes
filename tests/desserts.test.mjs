@@ -58,3 +58,17 @@ assert.equal(scaledIngredient('1 package (3 oz) lemon Jell-O',2,dessert.id),'2 p
 assert.equal(scaledIngredient('3 packages (3 oz each) lime Jell-O',2,dessert.id),'6 packages (3 oz each) lime Jell-O')
 assert.equal(scaledIngredient('1½ blocks butter, softened',2,dessert.id),'3 blocks butter, softened')
 assert.equal(scaledIngredient('½ cup chopped walnuts or macadamia nuts',2,dessert.id),'1 cup chopped walnuts or macadamia nuts')
+
+// If the live feed is down, a returning reader can still get a newer GitHub copy.
+const response=title=>Response.json({version:1,recipes:[{...dessert,title}]})
+let cached='Old recipe'
+Object.assign(context,{AbortSignal,Response,caches:{open:async()=>({
+  match:async()=>response(cached),
+  put:async(_url,res)=>{cached=(await res.json()).recipes[0].title}
+})},fetch:async url=>{
+  if(url.startsWith('https://raw.githubusercontent.com/'))return response('Updated recipe')
+  throw Error('service unavailable')
+}})
+assert.equal((await run('publicEdits()'))[0].title,'Updated recipe')
+context.fetch=async()=>{throw Error('offline')}
+assert.equal((await run('publicEdits()'))[0].title,'Updated recipe')
