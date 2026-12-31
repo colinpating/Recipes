@@ -65,7 +65,7 @@ offline = true
 assert.equal(await (await handle('index.html?version=old')).text(),html)
 assert.equal(await (await handle('./')).text(),html)
 const book = await (await handle('book.json?v=1')).json()
-const modules = fs.readFileSync('cookbook.js','utf8')
+const modules = fs.readFileSync('cookbook.js','utf8') + '\n' + fs.readFileSync('household.js','utf8')
 const resources = [
   ...Array.from(html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g), m=>m[1]),
   ...Array.from(modules.matchAll(/from '(\.\/[^']+)'/g),m=>m[1]),

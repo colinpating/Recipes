@@ -16,17 +16,25 @@ On iPhone, open the cookbook in Safari. Tap **Share** → **Add to Home Screen**
 
 Open the red pot icon once while online. **Ready offline** at the foot of the page means the cookbook has finished installing for offline use. The published recipes, photos, quantities and cooking steps work without a connection. Links to outside sources still need internet access.
 
-## Saving and sharing
+## Pair two phones
 
-The published cookbook comes from [book.json](book.json). Edits, new recipes, photos, favorites and the grocery list stay in local storage. They never sync automatically between phones or publish to GitHub. Keep backups in case local storage gets cleared.
+Install the app and open it online on each phone. On the first phone, tap **Sync** → **Create a code** → **Copy code**. Send the code privately. On the second, choose **Sync** → **Join with a code**, paste it and tap **Join cookbook**. Create only one code for the household. Extra devices can use that same code. If you already made edits in Safari, use the backup steps below or join the same cookbook from Safari.
 
-Safari and the iPhone Home Screen app use separate storage. To bring your changes along, choose **Backup & restore** → **Download** at the bottom of the original cookbook. Open the new app and choose **Backup & restore** → **Restore**. Select the downloaded JSON file and review any matching recipes before confirming.
+Both phones keep the published book plus the combined recipes, edits, photos, favorites, grocery list, saved batch sizes, checked ingredients and cooking progress. The app saves changes locally first. While you have it open, it checks for changes roughly every 12 seconds and on reconnect. Tap **Synced** → **Sync now** to check immediately. An open edit form can defer incoming changes. If you both edit one dish offline, the second version is saved as a conflict copy. Finishing a recipe clears the shared cooking checks. Neither navigating nor typing a draft affects the other screen.
 
-For a new or changed recipe, choose **Share recipe** and **Share link**. Anyone with the link can read the recipe text, notes, source and scale. In the Home Screen app, choose **Add recipe** → **Paste recipe text or link**, paste the link, then **Review recipe** → **Save recipe**. Each person has an independent copy. Personal photos travel only in backups. For very long recipes, share as text. A link to a published recipe uses its short ID plus the current scale.
+**Protect your code.** Anyone who has it can read and change the shared cookbook. Save it somewhere private. Disconnect leaves a local copy and stops that device from syncing. It cannot revoke a code that someone else knows. To start a different group, disconnect, generate a new code and pair again. The previous encrypted file stays on the service.
+
+## Storage and backups
+
+Until you pair, all your changes stay local. Pairing encrypts a snapshot on the device with Web Crypto (AES-GCM with independent HKDF-derived encryption and access keys). Only the opaque access token and encrypted file are submitted over HTTPS to [the sync service](https://table-for-two-pantry-sync.cpdodger.chatgpt.site/). It uses conditional writes to protect concurrent updates. The public book in [book.json](book.json) changes only on a GitHub release. The code and last common snapshot stay in IndexedDB, separate from recipe exports. Like any browser storage, these are accessible to scripts trusted on the same origin. Use only trusted projects on this GitHub Pages domain.
+
+Keep backups. The encrypted file is limited to 8 MiB after encoding, and a browser’s local storage quota can be smaller. If a save or upload fails, back up your data before reducing photo sizes. **Backup & restore** → **Download** saves an unencrypted JSON file with local recipes, photos, favorites, groceries and progress. It omits the pairing code. To import it, choose **Backup & restore** → **Restore**, select the file and review any matching recipes before confirming. On a paired phone the restored changes sync to other devices too.
+
+For a new or changed recipe, choose **Share recipe** and **Share link**. Anyone with the link can read the recipe text, notes, source and scale. In the Home Screen app, choose **Add recipe** → **Paste recipe text or link**, paste the link, then **Review recipe** → **Save recipe**. Each person has an independent copy. Recipe links omit photos. Photos are included in paired sync and backups. For very long recipes, share as text. A link to a published recipe uses its short ID plus the current scale.
 
 ## Publishing
 
-This repository is the source. The public site lives in the [projects hub](https://github.com/colinpating/vibe-projects-hub/tree/main/recipes) as a buildless release. The release contains index.html, cookbook.css, the four JavaScript modules, book.json, assets, manifest.webmanifest and sw.js. Keep relative URLs for GitHub Pages. Edit the source first, run the tests, then mirror the release files in the hub and verify the Pages deployment.
+This repository is the source. The public site lives in the [projects hub](https://github.com/colinpating/vibe-projects-hub/tree/main/recipes) as a buildless release. The release contains index.html, cookbook.css, the JavaScript modules (cookbook, icons, parse, scale, merge, sync and household), book.json, assets, manifest.webmanifest and sw.js. Keep relative URLs for GitHub Pages. Edit the source first, run the tests, then mirror the release files in the hub and verify the Pages deployment.
 
 The service worker handles only public cookbook files. It refreshes cached files as they are requested online. When changing the files needed for offline use, update the list and bump the cache version in sw.js so existing installations also preload the new files. Keep the published recipe image names in book.json.
 
