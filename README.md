@@ -2,12 +2,12 @@
 
 [Open the cookbook](https://colinpating.github.io/vibe-projects-hub/recipes/) · [Projects](https://colinpating.github.io/vibe-projects-hub/)
 
-A family recipe book for two cooks. Search for a dish or an ingredient, filter Classics and Mix Ups, or use the dice to pick dinner. The short list of meal ideas includes dishes we haven't written down yet.
+A family recipe book for two cooks. Search for a dish or an ingredient, filter Classics, Mix Ups and Desserts, or use the dice to pick dinner. The short list of meal ideas includes dishes we haven't written down yet.
 
 ## Cooking
 
 - Open a recipe and select a multiplier or type a percentage. Quantities come from the original lines every time. Times and temperatures stay unchanged. A half box of Golden Curry uses the package's specific water quantity.
-- Tick off ingredients already on hand. Add the rest to groceries, adjusting the selection as needed. Adding the dish again replaces that dish's previous list. The Share action can send the shopping list as text.
+- Tick off ingredients already on hand. Add the rest to groceries, adjusting the selection as needed. Adding the dish again replaces that dish's previous list. Share sends the list as text. Clear checked removes only checked items. Clear all asks for confirmation, clears the shared list and keeps items added during confirmation.
 - Start cooking opens one step at a time with the scaled ingredients underneath. The page requests a screen wake lock on supported devices.
 
 ## On a phone
@@ -24,9 +24,19 @@ Both phones keep the published book plus the combined recipes, edits, photos, fa
 
 **Protect your code.** Anyone who has it can read and change the shared cookbook. Save it somewhere private. Disconnect leaves a local copy and stops that device from syncing. It cannot revoke a code that someone else knows. To start a different group, disconnect, generate a new code and pair again. The previous encrypted file stays on the service.
 
+## Publish from paired phones
+
+In the installed cookbook, tap **Synced** → **Auto-publish**. The owner signs in with ChatGPT once and checks that the displayed cookbook identifier matches the one in the app. Tap **Enable publishing**, return to the paired app and tap **Sync now**. This binds both phones to the same publisher. The public identifier grants no access to a private cookbook.
+
+The first publication includes all saved recipes on the paired phones. Subsequent recipe saves, edits and restored recipe copies publish automatically, including kitchen notes, ingredients, steps, credit and source links. Phone photos, groceries, favorites, batch settings, cooking progress, pairing credentials and backups stay outside the public feed. Anyone with the pairing code can contribute to the public cookbook, so keep it private.
+
+The public app loads the [recipe updates](https://table-for-two-pantry-sync.cpdodger.chatgpt.site/v1/recipes) on launch and caches them for offline use. The [GitHub workflow](.github/workflows/publish-recipes.yml) checks hourly and upserts changes by ID into `published.json` in this repository. GitHub may delay scheduled jobs or disable them after prolonged inactivity. Use **Actions** → **Publish saved recipes** to run or re-enable it. An empty feed makes no commit. No GitHub credential is distributed to the app or the service.
+
+Stop future updates in **Synced** → **Auto-publish is on** → **Stop publishing**. Local deletion, disconnection and stopping publication leave the public version and Git history intact. Remove published recipes separately if necessary.
+
 ## Storage and backups
 
-Until you pair, all your changes stay local. Pairing encrypts a snapshot on the device with Web Crypto (AES-GCM with independent HKDF-derived encryption and access keys). Only the opaque access token and encrypted file are submitted over HTTPS to [the sync service](https://table-for-two-pantry-sync.cpdodger.chatgpt.site/). It uses conditional writes to protect concurrent updates. The public book in [book.json](book.json) changes only on a GitHub release. The code and last common snapshot stay in IndexedDB, separate from recipe exports. Like any browser storage, these are accessible to scripts trusted on the same origin. Use only trusted projects on this GitHub Pages domain.
+Until you pair, all your changes stay local. Pairing encrypts a snapshot on the device with Web Crypto (AES-GCM with independent HKDF-derived encryption and access keys). Private sync sends an opaque access token and encrypted file over HTTPS to [the sync service](https://table-for-two-pantry-sync.cpdodger.chatgpt.site/). It uses conditional writes to protect concurrent updates. Auto-publishing separately transmits the approved recipe fields. The base book in [book.json](book.json) changes only on a GitHub release. The code and last common snapshot stay in IndexedDB, separate from recipe exports. Like any browser storage, these are accessible to scripts trusted on the same origin. Use only trusted projects on this GitHub Pages domain.
 
 Keep backups. The encrypted file is limited to 8 MiB after encoding, and a browser’s local storage quota can be smaller. If a save or upload fails, back up your data before reducing photo sizes. **Backup & restore** → **Download** saves an unencrypted JSON file with local recipes, photos, favorites, groceries and progress. It omits the pairing code. To import it, choose **Backup & restore** → **Restore**, select the file and review any matching recipes before confirming. On a paired phone the restored changes sync to other devices too.
 
@@ -36,13 +46,15 @@ For a new or changed recipe, choose **Share recipe** and **Share link**. Anyone 
 
 This repository is the source. The public site lives in the [projects hub](https://github.com/colinpating/vibe-projects-hub/tree/main/recipes) as a buildless release. The release contains index.html, cookbook.css, the JavaScript modules (cookbook, icons, parse, scale, merge, sync and household), book.json, assets, manifest.webmanifest and sw.js. Keep relative URLs for GitHub Pages. Edit the source first, run the tests, then mirror the release files in the hub and verify the Pages deployment.
 
-The service worker handles only public cookbook files. It refreshes cached files as they are requested online. When changing the files needed for offline use, update the list and bump the cache version in sw.js so existing installations also preload the new files. Keep the published recipe image names in book.json.
+The service worker handles only public cookbook files. The app caches public edits separately. It refreshes cached files as they are requested online. When changing the files needed for offline use, update the list and bump the cache version in sw.js so existing installations also preload the new files. Keep the published recipe image names in book.json.
 
 To add a recipe, update book.json. When moving a dinner idea into recipes, remove the idea from its old list and use its lowercase hyphen-separated name as the new ID to preserve saved hearts. Use a stable unique ID and one string per ingredient and per step. Use a line starting with `# ` for an ingredient section heading. It appears in cooking mode and stays out of the grocery items. Use `extraSource` and `extraCredit` for a second recipe link. Keep missing steps as an empty array. Never publish private correspondence, screenshots, local backups or session information.
 
 With Node 22.13+ run `npm test`. There are no build dependencies. Serve the folder over HTTP for preview, such as `python3 -m http.server 8000 --bind 127.0.0.1`.
 
 ## Sources
+
+- [Laloma Delight](https://colinpating.github.io/vibe-projects-hub/recipes/#recipe/3077b2b7-bd12-427f-8235-a958c3c4c568) comes from Brittany’s saved recipe. The generated illustration shows a nut crust, lemon cream cheese layer and lime gelatin topping.
 
 - [Sam Choy’s stew](https://www.food.com/recipe/the-best-beef-stew-sam-choy-378913) adapted from the recipe posted on Food.com. The time estimate includes the simmer.
 - The Steak entry keeps its original ID. It pairs [rolled ribeye caps](https://www.kansascitysteaks.com/all-about-steaks/cook-and-grill-steaks-and-roasts/how-to-cook-ribeye-cap-steak) with [skillet rice](https://inquiringchef.com/skillet-crispy-rice/). The 40-minute oven estimate is based on our 1½-inch rolls going in straight from the fridge. For reference, see the [275°F chart](https://www.kansascitysteaks.com/all-about-steaks/cook-and-grill-steaks-and-roasts/the-reverse-searing-technique-for-steaks) and [1½-inch timing guide](https://recipes.svsolstice.com/doku.php?id=reverse_sear). The family preference is below the [USDA minimum for rolled beef](https://ask.fsis.usda.gov/article/What-is-a-safe-internal-temperature-for-cooking-mechanically-tenderized-beef-veal-or-lamb-steaks-chops-and-roasts).

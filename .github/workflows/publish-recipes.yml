@@ -1,0 +1,39 @@
+name: Publish saved recipes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-recipes.yml'
+      - 'scripts/publish.mjs'
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: publish-recipes
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'colinpating/Recipes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the recipe publisher
+        run: node tests/publish.test.mjs
+      - name: Read and validate the household's public recipe feed
+        run: node scripts/publish.mjs
+      - name: Commit only the recipe overlay
+        run: |
+          test -f published.json || exit 0
+          git add -- published.json
+          git diff --cached --quiet -- published.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish saved recipe changes' -- published.json
+          git push origin HEAD:main
