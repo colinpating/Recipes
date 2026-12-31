@@ -11,6 +11,19 @@ for (const r of book.recipes) {
   for (const line of r.ingredients) assert.equal(scale(line,1,r.id),line)
 }
 const batch=(id,k)=>book.recipes.find(r=>r.id===id).ingredients.map(s=>scale(s,k,id))
+const salmon=book.recipes.find(r=>r.id==='salmon-bowls')
+assert.equal(salmon.collection,'Classics')
+assert.equal(salmon.servings,2)
+assert.ok(!book.ideas.Classics.includes(salmon.title))
+assert.ok(book.ideas.Classics.includes('Marinated Salmon'))
+assert.ok(salmon.steps.at(-1).includes('roasted broccoli on top'))
+assert.deepEqual(batch('salmon-bowls',.5).slice(0,9),[
+  '# Roasted broccoli','6 oz broccoli, cut into bite-size florets','1 tsp avocado oil',
+  'Garlic salt, to taste','# Salmon rice','4 oz cooked salmon, skin removed',
+  '1 cup cooked white rice','1 tsp shoyu (soy sauce)','1 tsp Kewpie mayo'
+])
+assert.ok(batch('salmon-bowls',1.5).includes('3 cups cooked white rice'))
+assert.ok(batch('salmon-bowls',2).includes('2 packs roasted seaweed snacks (nori)'))
 const shoyu = book.recipes.find(r=>r.id==='shoyu-chicken')
 assert.equal(shoyu.collection,'Classics')
 assert.equal(shoyu.steps[shoyu.timingStep-1],'High pressure · 10 min thawed or 14 min frozen')
