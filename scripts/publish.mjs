@@ -6,7 +6,7 @@ const destination=new URL('../published.json',import.meta.url)
 const maxBytes=8*1024*1024
 const keys=['id','title','collection','image','minutes','servings','estimated','timingStep',
   'ingredients','steps','note','credit','source','extraCredit','extraSource']
-const images=['','fish','stew','louie','curry','lamb','sukiyaki','shoyu','steak','yellow-curry','kofte','laloma']
+const images=['','fish','stew','louie','curry','lamb','sukiyaki','shoyu','steak','yellow-curry','kofte','laloma','salmon-bowls']
 const text=(s,max)=>typeof s==='string' && s.length<=max && !/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s)
 const lines=a=>Array.isArray(a) && a.length<=250 && a.every(s=>text(s,4000) && s.trim())
 const only=(obj,allowed)=>obj && typeof obj==='object' && !Array.isArray(obj) &&

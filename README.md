@@ -54,6 +54,8 @@ With Node 22.13+ run `npm test`. There are no build dependencies. Serve the fold
 
 ## Sources
 
+- [Salmon Bowls](https://colinpating.github.io/vibe-projects-hub/recipes/#recipe/salmon-bowls) combines Emily Mariko’s [salmon rice bowl](https://www.seafoodnutrition.org/project/salmon-rice-bowl/) with our avocado oil and garlic salt broccoli. [Love and Lemons](https://www.loveandlemons.com/roasted-broccoli/) provides the roasting time. Amounts are estimates for two bowls with cooked salmon and rice.
+
 - [Laloma Delight](https://colinpating.github.io/vibe-projects-hub/recipes/#recipe/3077b2b7-bd12-427f-8235-a958c3c4c568) comes from Brittany’s saved recipe. The generated illustration shows a nut crust, lemon cream cheese layer and lime gelatin topping.
 
 - [Sam Choy’s stew](https://www.food.com/recipe/the-best-beef-stew-sam-choy-378913) adapted from the recipe posted on Food.com. The time estimate includes the simmer.
