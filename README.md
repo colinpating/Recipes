@@ -10,15 +10,25 @@ A family recipe book for two cooks. Search for a dish or an ingredient, filter C
 - Tick off ingredients already on hand. Add the rest to groceries, adjusting the selection as needed. Adding the dish again replaces that dish's previous list. The Share action can send the shopping list as text.
 - Start cooking opens one step at a time with the scaled ingredients underneath. The page requests a screen wake lock on supported devices.
 
+## On a phone
+
+On iPhone, open the cookbook in Safari. Tap **Share** → **Add to Home Screen**, turn on **Open as Web App** if shown and tap **Add**. On Android, choose **Install app** or **Add to Home screen** from the Chrome menu.
+
+Open the red pot icon once while online. **Ready offline** at the foot of the page means the cookbook has finished installing for offline use. The published recipes, photos, quantities and cooking steps work without a connection. Links to outside sources still need internet access.
+
 ## Saving and sharing
 
-The published cookbook comes from [book.json](book.json). Each browser stores its own edits, photos, favorites and grocery list. No sign-in or write credentials are part of the website. Browser storage can be cleared. Use **Backup & restore** at the bottom of the page to move or preserve changes.
+The published cookbook comes from [book.json](book.json). Edits, new recipes, photos, favorites and the grocery list stay in local storage. They never sync automatically between phones or publish to GitHub. Keep backups in case local storage gets cleared.
 
-For a new or changed recipe, choose **Share recipe** and **Share link**. The link contains the recipe text, notes, source and scale. A recipient can save it on their phone. Personal photos remain on the original device unless included in a backup. For very long recipes, share as text. A link to a published recipe uses its short ID plus the current scale.
+Safari and the iPhone Home Screen app use separate storage. To bring your changes along, choose **Backup & restore** → **Download** at the bottom of the original cookbook. Open the new app and choose **Backup & restore** → **Restore**. Select the downloaded JSON file and review any matching recipes before confirming.
+
+For a new or changed recipe, choose **Share recipe** and **Share link**. Anyone with the link can read the recipe text, notes, source and scale. In the Home Screen app, choose **Add recipe** → **Paste recipe text or link**, paste the link, then **Review recipe** → **Save recipe**. Each person has an independent copy. Personal photos travel only in backups. For very long recipes, share as text. A link to a published recipe uses its short ID plus the current scale.
 
 ## Publishing
 
-This repository is the source. The public site lives in the [projects hub](https://github.com/colinpating/vibe-projects-hub/tree/main/recipes) as a buildless release. The release contains only index.html, cookbook.css, the four JavaScript modules, book.json and assets. Keep relative URLs for GitHub Pages. Edit the source first, run the tests, then mirror the release files in the hub and verify the Pages deployment.
+This repository is the source. The public site lives in the [projects hub](https://github.com/colinpating/vibe-projects-hub/tree/main/recipes) as a buildless release. The release contains index.html, cookbook.css, the four JavaScript modules, book.json, assets, manifest.webmanifest and sw.js. Keep relative URLs for GitHub Pages. Edit the source first, run the tests, then mirror the release files in the hub and verify the Pages deployment.
+
+The service worker handles only public cookbook files. It refreshes cached files as they are requested online. When changing the files needed for offline use, update the list and bump the cache version in sw.js so existing installations also preload the new files. Keep the published recipe image names in book.json.
 
 To add a recipe, update book.json. When moving a dinner idea into recipes, remove the idea from its old list and use its lowercase hyphen-separated name as the new ID to preserve saved hearts. Use a stable unique ID and one string per ingredient and per step. Use a line starting with `# ` for an ingredient section heading. It appears in cooking mode and stays out of the grocery items. Use `extraSource` and `extraCredit` for a second recipe link. Keep missing steps as an empty array. Never publish private correspondence, screenshots, local backups or session information.
 
